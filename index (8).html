@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM Agent OS — Control Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark"></span>
+    <h1>PM Agent OS</h1>
+    <span class="tag">control room</span>
+  </div>
+  <div class="syncline">
+    <label for="baseUrl">n8n base URL</label>
+    <input type="text" id="baseUrl" class="mono" placeholder="https://your-instance.app.n8n.cloud/webhook" />
+    <button id="saveUrl" class="btn ghost small">Save</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <h2>One router.<br><em>Four agents.</em> Zero busywork.</h2>
+    <p>PM Agent OS routes a single product request to the right specialist — PRD Writer, Sprint Planner, Stakeholder Reporter, or Market Researcher — and hands back a finished artifact.</p>
+  </div>
+  <div class="stat-rail">
+    <div class="stat"><span class="n">5</span><span class="l">n8n workflows</span></div>
+    <div class="stat"><span class="n">4</span><span class="l">specialist agents</span></div>
+    <div class="stat"><span class="n">1</span><span class="l">router endpoint</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="section-head">
+    <h3>Architecture</h3>
+    <span class="hint">request → router → agent → response</span>
+  </div>
+  <div class="diagram-wrap" id="diagramWrap"><!-- SVG injected by js/app.js --></div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="section-head">
+    <h3>Agents</h3>
+    <span class="hint">click run to send a test request to that agent's webhook</span>
+  </div>
+  <div class="grid" id="agentGrid"><!-- agent cards injected by js/app.js --></div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="section-head">
+    <h3>Router console</h3>
+    <span class="hint">send one request through 01-CPO-Orchestrator-Router and watch it dispatch</span>
+  </div>
+  <div class="console-wrap">
+    <div class="console-form">
+      <label for="routerInput">Request</label>
+      <textarea id="routerInput" rows="4" placeholder="e.g. Write a PRD for an offline-first grocery list app">Write a PRD for an offline-first grocery list app aimed at families.</textarea>
+      <button id="runRouter" class="btn">Send to router</button>
+      <p class="note">Calls <code class="mono">&lt;base url&gt;/cpo-orchestrator</code> with <code class="mono">{ "request": "..." }</code>. Update the webhook path in <code class="mono">js/config.js</code> if yours differs.</p>
+    </div>
+    <div class="console-log" id="consoleLog">
+      <div class="log-empty">No requests sent yet.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>PM Agent OS · n8n + Groq · multi-agent product management automation</span>
+  <span>built by Gaurav Tupe</span>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
